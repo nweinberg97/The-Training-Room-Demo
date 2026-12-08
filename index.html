@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Training Room · Product tour</title>
+<meta name="description" content="A tour of the Training Room app and the Mastermind tools, built for Clifford Starks.">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{--ink:#0e0e0d;--ink2:#131210;--sf:#171614;--ln:#2a2824;--fg:#f3efe6;--sub:#bdb6a8;--mu:#857f73;--gold:#e9b949;--gd:#6b5523}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+.serif{font-family:Newsreader,Georgia,serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h1 em,h2 em{color:var(--gold)}
+.lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0}
+.sub{color:var(--sub)}
+.muted{color:var(--mu)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(14,14,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.wm{display:flex;align-items:center;gap:12px;text-decoration:none}
+.wm b{display:block;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.wm span span{display:block;font-size:12px;color:var(--mu);letter-spacing:.06em}
+nav.links{display:flex;align-items:center;gap:26px;font-size:14px}
+nav.links a{text-decoration:none;color:var(--sub)}nav.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);white-space:nowrap}
+.btn.gold{background:var(--gold);color:#14110a}.btn.gold:hover{background:#f2c95e}
+.btn.line{color:var(--gold)}.btn.line:hover{background:rgba(233,185,73,.1)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding-top:88px;padding-bottom:40px;text-align:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;max-width:980px;margin:22px auto 0}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--sub);max-width:720px;margin:26px auto 0}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.for{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ln);padding:6px 16px 6px 6px;border-radius:99px;font-size:13px;color:var(--sub)}
+.for img{width:30px;height:30px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+
+/* screen frame */
+.screen{border:1px solid var(--ln);background:#0a0a09;border-radius:14px;overflow:hidden;box-shadow:0 40px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(233,185,73,.06)}
+.screen .top{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-bottom:1px solid var(--ln);background:#121110}
+.screen .top i{width:10px;height:10px;border-radius:50%;background:#2d2b27}
+.screen .top span{margin-left:10px;font-size:12px;color:var(--mu);letter-spacing:.04em}
+.screen video{width:100%;aspect-ratio:1600/1000;object-fit:cover;background:#0e0e0d}
+.hero .screen{max-width:1080px;margin:64px auto 0}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ln);margin-top:72px}
+.loop div{padding:22px 18px;border-right:1px solid var(--ln);position:relative}
+.loop div:last-child{border-right:0}
+.loop b{display:block;font:400 14px Newsreader,serif;color:var(--gold)}
+.loop span{display:block;margin-top:6px;font-size:14px;line-height:1.35}
+.loop div.mm{background:rgba(233,185,73,.06)}
+
+/* parts */
+.part{padding-top:120px}
+.parthd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;border-bottom:1px solid var(--ln);padding-bottom:36px}
+.parthd h2{font-size:clamp(38px,5vw,60px);line-height:1.05;margin-top:16px}
+.parthd p{margin:0;color:var(--sub);font-size:18px}
+.tag{display:inline-block;border:1px solid var(--gd);color:var(--gold);border-radius:99px;padding:4px 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding:72px 0;border-bottom:1px solid var(--ln)}
+.feat.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.flip .txt{order:2}
+.feat .n{font:400 15px Newsreader,serif;color:var(--gold)}
+.feat h3{font-size:clamp(28px,3vw,38px);line-height:1.12;margin:10px 0 14px}
+.feat p{margin:0;color:var(--sub);font-size:17px}
+.feat ul{list-style:none;padding:0;margin:24px 0 0}
+.feat li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--ln);font-size:15px}
+.feat li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;margin-top:9px}
+.feat .eg{margin-top:20px;border-left:2px solid var(--gold);padding:2px 0 2px 14px;font-size:14px;color:var(--sub)}
+.feat .eg b{color:var(--fg);font-weight:500}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.plan{border:1px solid var(--ln);padding:32px;background:var(--ink2)}
+.plan.m{border-color:var(--gd);background:linear-gradient(160deg,rgba(233,185,73,.1),var(--ink2) 55%)}
+.plan h3{font-size:30px;margin:14px 0 6px}
+.plan ul{list-style:none;padding:0;margin:20px 0 0}
+.plan li{padding:10px 0;border-top:1px solid var(--ln);font-size:15px;display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--gold);font-weight:600}
+.plan li.x{color:var(--mu)}.plan li.x::before{content:"–";color:var(--mu)}
+
+/* clifford */
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:48px}
+.cg div{background:var(--ink);padding:28px}
+.cg b{display:block;font:400 22px/1.2 Newsreader,serif}
+.cg p{margin:10px 0 0;color:var(--sub);font-size:15px}
+
+.end{padding-top:140px;padding-bottom:120px;text-align:center}
+.end h2{font-size:clamp(40px,6vw,72px);line-height:1.05;max-width:900px;margin:0 auto}
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--mu);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.screen{cursor:zoom-in;position:relative}.screen .zoom{position:absolute;right:12px;bottom:12px;background:rgba(14,14,13,.85);border:1px solid var(--gd);color:var(--gold);font-size:12px;padding:5px 10px;border-radius:99px;pointer-events:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+.lb.on{display:flex}.lb video{width:100%;max-width:1600px;max-height:90vh;border:1px solid var(--ln);border-radius:10px;background:#0e0e0d}
+.lb button{position:absolute;top:16px;right:18px;background:none;border:1px solid var(--ln);color:var(--fg);width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:1000px){
+ .feat,.feat.flip{grid-template-columns:1fr;gap:28px;padding:56px 0}
+ .feat.flip .txt{order:0}
+ .parthd{grid-template-columns:1fr;gap:16px}
+ .loop{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .loop div:nth-child(3){border-right:0}.loop div:nth-child(-n+3){border-bottom:1px solid var(--ln)}
+ .cg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){nav.links a.l{display:none}}
+@media(max-width:640px){
+ .bar{height:64px}.wm b{font-size:12px;letter-spacing:.14em}.wm img{width:24px;height:24px}.wm span span{display:none}
+ .btn.sm{min-height:38px;padding:0 12px;font-size:13px}
+ .hero{padding-top:56px}
+ .plans,.cg{grid-template-columns:1fr}
+ .loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loop div{border-right:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)}
+ .loop div:nth-child(2n){border-right:0!important}.loop div:nth-last-child(-n+2){border-bottom:0}
+ .part{padding-top:88px}.end{padding-top:100px;padding-bottom:90px}
+ .plan{padding:24px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="wm" href="#top"><img src="images/icon.svg" alt="" width="30" height="30"><span><b>The Training Room</b><span>Product tour</span></span></a>
+  <nav class="links"><a class="l" href="#app">The app</a><a class="l" href="#mastermind">The Mastermind</a><a class="l" href="#clifford">For Clifford</a><a class="btn line sm" href="https://nweinberg97.github.io/The-Training-Room/" target="_blank" rel="noopener">Open the app ↗</a></nav>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <span class="for"><img src="images/clifford-avatar.jpg" alt="">Built for Clifford Starks</span>
+  <h1>Your clients' cornerman, <em>between rounds.</em></h1>
+  <p class="lead">The Training Room is where founders and executives do the work between sessions with Clifford: talk it out, get clear, track the goals that matter, and show up to the Mastermind prepared.</p>
+  <div class="ctas"><a class="btn gold" href="#app">Take the tour ↓</a><a class="btn line" href="https://nweinberg97.github.io/The-Training-Room/" target="_blank" rel="noopener">Try the live app ↗</a></div>
+  <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Voice note to clear bullet points</span></div><video data-src="media/01-voice" poster="media/01-voice.jpg" muted loop playsinline autoplay preload="none"></video></div>
+
+  <div class="loop rv" aria-label="The weekly loop">
+    <div><b>01</b><span>Speak what's on your mind</span></div>
+    <div><b>02</b><span>Get clear bullet points</span></div>
+    <div><b>03</b><span>Move your goals this week</span></div>
+    <div class="mm"><b>04</b><span>Send Mastermind prep</span></div>
+    <div class="mm"><b>05</b><span>Clifford walks in ready</span></div>
+    <div class="mm"><b>06</b><span>Return with evidence</span></div>
+  </div>
+</section>
+
+<section class="wrap part" id="app">
+  <div class="parthd rv"><div><span class="tag">Part one · Free for everyone</span><h2>The app: <em>big goals,</em> broken into this week.</h2></div><p>Anyone can use it. It turns rambling thoughts into clear points and keeps revenue, customer and leadership goals moving with specific actions.</p></div>
+
+  <article class="feat">
+    <div class="txt rv"><span class="n">01</span><h3>Talk it out. Get the bullet points.</h3><p>Tap the mic and say what's happening. The private AI turns it into a few clear points, one question worth thinking about, and a next step.</p>
+      <ul><li>See every word as you speak, then decide to summarize, keep talking or delete</li><li>Runs on your own device: nothing you say leaves your computer</li><li>The full transcript is always one tap away</li></ul>
+      <p class="eg"><b>Example:</b> a two-minute ramble about a thin pipeline becomes four bullets and "Let Sam run Thursday's call solo."</p></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Today</span></div><video data-src="media/01-voice" poster="media/01-voice.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat flip">
+    <div class="txt rv"><span class="n">02</span><h3>Revenue and customer goals that actually move.</h3><p>Goals tracked the way founders measure them: ARR, enterprise customers, deals. Update the number, see the bar move, and every update lands in the history.</p>
+      <ul><li>Numbers, milestones or a weekly habit</li><li>Start from an example: Revenue, Customers, Leadership, Team</li><li>Each goal links to the notes and steps behind it</li></ul>
+      <p class="eg"><b>Example:</b> "Land 40 enterprise customers by end of 2027" · 23 → 24, pipeline 1.8x → 2.3x.</p></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Goals</span></div><video data-src="media/02-goals" poster="media/02-goals.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat">
+    <div class="txt rv"><span class="n">03</span><h3>Practice a leadership skill, every week.</h3><p>Some goals are habits: the skill you're building as a leader. Log each rep and watch the last six weeks fill in.</p>
+      <ul><li>Weekly target with a one-tap log</li><li>A clear finish line: "3 a week for 6 weeks"</li><li>The pattern behind it shows up in your notes</li></ul>
+      <p class="eg"><b>Example:</b> "Give direct feedback within 24 hours" · 11 conversations in 4 weeks, team survey 52% → 71%.</p></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Goal · Leadership</span></div><video data-src="media/03-leadership" poster="media/03-leadership.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat flip">
+    <div class="txt rv"><span class="n">04</span><h3>A log that reads like a story.</h3><p>The last two weeks as daily bullets, then weekly summaries. Wins, themes, and what's still open, ready for the next session.</p>
+      <ul><li>Daily view for the last 14 days</li><li>Weekly summaries after that</li><li>Session prep built from what you recorded</li></ul></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Log</span></div><video data-src="media/06-log" poster="media/06-log.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat">
+    <div class="txt rv"><span class="n">05</span><h3>Clifford's frameworks, one question at a time.</h3><p>The Fighter's Formula, turned into guided exercises: Define the Win, Build the Game Plan, Pressure into Power and more.</p>
+      <ul><li>One question per screen, answer by typing or voice</li><li>A short reflection and next move at the end</li><li>Results can become a goal in one tap</li></ul></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Frameworks</span></div><video data-src="media/07-frameworks" poster="media/07-frameworks.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat flip">
+    <div class="txt rv"><span class="n">06</span><h3>Rehearse the hard conversation.</h3><p>Practice a difficult conversation in three short rounds with a realistic counterpart, with notes after each round on what landed and what leaked.</p>
+      <ul><li>Set who it's with, what you want, and how hard they push back</li><li>Notes after every round: what landed, what leaked, try this next</li><li>Walk away with your opening line</li></ul>
+      <p class="eg"><b>Example:</b> telling a co-founder you're hiring a VP of Engineering above him.</p></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Practice</span></div><video data-src="media/08-practice" poster="media/08-practice.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+</section>
+
+<section class="wrap part" id="mastermind">
+  <div class="parthd rv"><div><span class="tag">Part two · For members</span><h2>The Mastermind: <em>iron sharpens iron.</em></h2></div><p>Members sign in to unlock the Mastermind tools. The weekly session stays the heart of it. The app makes sure everyone shows up prepared and follows through.</p></div>
+
+  <article class="feat">
+    <div class="txt rv"><span class="n">07</span><h3>Apply for the Mastermind.</h3><p>The site explains the Mastermind in Clifford's own language and sends applicants to a simple Google Form.</p>
+      <ul><li>Clarity, Confidence, Commitment</li><li>How each week works: prep, the session, evidence</li><li>One click to accept: a welcome email with the call link goes out automatically</li></ul></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Website · The Mastermind</span></div><video data-src="media/09-mastermind" poster="media/09-mastermind.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat flip">
+    <div class="txt rv"><span class="n">08</span><h3>Weekly prep, four questions.</h3><p>By Sunday night, members answer four questions. One tap sends it to Clifford. A gold reminder shows up on Today when it's due.</p>
+      <ul><li>What happened since the last session</li><li>Evidence on last week's commitment</li><li>What they're bringing, and what they need from the group</li></ul></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Mastermind · Your prep</span></div><video data-src="media/04-prep" poster="media/04-prep.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+
+  <article class="feat">
+    <div class="txt rv"><span class="n">09</span><h3>Clifford walks in knowing where everyone is.</h3><p>Every prep lands in his inbox in the same clean format, with the same subject line, so he can read the whole group in a few minutes.</p>
+      <ul><li>Subject: "Mastermind prep · Name · Date", easy to filter</li><li>Commitment and evidence side by side</li><li>What each member needs from the group</li></ul></div>
+    <div class="screen rv"><div class="top"><i></i><i></i><i></i><span>Clifford's inbox</span></div><video data-src="media/05-inbox" poster="media/05-inbox.jpg" muted loop playsinline preload="none"></video></div>
+  </article>
+</section>
+
+<section class="wrap part" id="plans">
+  <div class="parthd rv"><div><span class="tag">Free and member</span><h2>One app. <em>Two levels.</em></h2></div><p>Anyone can start free. Working with Clifford, in the Mastermind or one-on-one, unlocks the tools that connect members to him.</p></div>
+  <div class="plans rv">
+    <div class="plan"><span class="tag">Free</span><h3>The Training Room app</h3><p class="sub" style="margin:0">For any founder or leader.</p>
+      <ul><li>Voice notes to clear bullet points</li><li>Revenue, customer and leadership goals</li><li>Daily and weekly log</li><li>Clifford's frameworks and conversation practice</li><li class="x">Mastermind prep and session link</li></ul></div>
+    <div class="plan m"><span class="tag">Members</span><h3>Mastermind and one-on-one clients</h3><p class="sub" style="margin:0">Everything in free, plus:</p>
+      <ul><li>The weekly session link, one tap to join</li><li>Weekly prep sent straight to Clifford</li><li>Commitments tracked from session to session</li><li>A reminder before every deadline</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap part" id="clifford">
+  <div class="parthd rv"><div><span class="tag">For Clifford</span><h2>High tech, <em>high touch.</em></h2></div><p>The app handles the follow-through between sessions so Clifford's time with people goes further.</p></div>
+  <div class="cg rv">
+    <div><b>A fuller Mastermind</b><p>A free app and a clear Apply flow bring in leaders who already know how he works.</p></div>
+    <div><b>Prepared members</b><p>Prep is the ticket in. Every member shows up with a real goal or decision.</p></div>
+    <div><b>Follow-through you can see</b><p>Commitments carry from week to week. Evidence comes back on Monday.</p></div>
+    <div><b>Private by design</b><p>The AI runs on each member's own device. What's shared in the Mastermind stays there.</p></div>
+  </div>
+</section>
+
+<section class="wrap end">
+  <p class="lbl">See it for yourself</p>
+  <h2 style="margin-top:20px">What's an audacious goal <em>you're moving toward?</em></h2>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px"><a class="btn gold" href="https://nweinberg97.github.io/The-Training-Room/" target="_blank" rel="noopener">Open the live app ↗</a><a class="btn line" href="#top">Back to top</a></div>
+  <p class="muted" style="font-size:13px;margin-top:26px">Demo founder Marcus Bell and all member names are fictional.</p>
+</section>
+</main>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged clip"><button aria-label="Close">×</button><video muted loop playsinline></video></div>
+<footer><div class="wrap"><span>The Training Room · Built for Clifford Starks</span><span>Prototype · Product tour</span></div></footer>
+
+<script>
+// Lazy-load and play clips only while they're on screen.
+const vids=[...document.querySelectorAll("video[data-src]")];
+const io=new IntersectionObserver(es=>{for(const en of es){const v=en.target;
+  if(en.isIntersecting){if(!v.dataset.on){v.dataset.on=1;for(const[ext,t]of[["mp4",'video/mp4; codecs="avc1.640028"'],["webm",'video/webm; codecs="vp9"']]){const so=document.createElement("source");so.src=`${v.dataset.src}.${ext}`;so.type=t;v.appendChild(so)}v.load()}v.play().catch(()=>{})}else if(v.dataset.on)v.pause()}},{rootMargin:"200px 0px"});
+vids.forEach(v=>io.observe(v));
+// Tap a clip to see it full size.
+const lb=document.getElementById("lb"),lv=lb.querySelector("video");
+document.querySelectorAll(".screen").forEach(sc=>{const v=sc.querySelector("video");const z=document.createElement("span");z.className="zoom";z.textContent="⤢ Enlarge";sc.appendChild(z);
+ sc.addEventListener("click",()=>{lv.innerHTML="";for(const[ext,t]of[["mp4","video/mp4"],["webm","video/webm"]]){const so=document.createElement("source");so.src=`${v.dataset.src}.${ext}`;so.type=t;lv.appendChild(so)}lv.poster=v.poster;lv.load();lv.play().catch(()=>{});lb.classList.add("on")})});
+const closeLb=()=>{lb.classList.remove("on");lv.pause()};lb.addEventListener("click",closeLb);addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+// Reveal on scroll.
+const ro=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}},{threshold:.12});
+document.querySelectorAll(".rv").forEach(x=>ro.observe(x));
+</script>
+</body>
+</html>
